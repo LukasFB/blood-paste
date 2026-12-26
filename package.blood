@@ -1,0 +1,14 @@
+Package {
+    name: "bloodypaste"
+    version: "1.0.0"
+    toolchain: "0.0.22"
+    entry: "bloodypaste.main"
+    ffi: .Some { value: Ffi {
+        symbols: ["bpd_*", "CGPreflightPostEventAccess", "CGRequestPostEventAccess"]
+        macos: Link {
+            c_sources: ["native/mac.m"]
+            c_flags: ["-std=c23", "-fobjc-arc"]
+            frameworks: ["AppKit", "CoreGraphics", "Carbon"]
+        }
+    } }
+}

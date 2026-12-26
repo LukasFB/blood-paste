@@ -1,0 +1,82 @@
+namespace bloodypaste
+
+priv const LIMIT: u64 = 1000
+priv const INTERVAL_MS: i64 = 18
+
+priv enum Draft {
+    Empty
+    TooLong
+    Ready(Vec<str>)
+}
+
+// Finish checking the entire draft before the first key can be sent.
+priv fn prepare(text: str) -> Draft {
+    if text.is_empty() { return .Empty }
+    let keys: Vec<str> = []
+    let start: u64 = 0
+    while start < text.len() {
+        if keys.len() == LIMIT { return .TooLong }
+        let end = std.text.next_grapheme(text, start)
+        let key = text[start..end]
+        if key == "\r\n" || key == "\r" {
+            keys.push("\n")
+        } else {
+            keys.push(key.clone())
+        }
+        start = end
+    }
+    .Ready(move keys)
+}
+
+priv extern service Mac {
+    fn frontmost() -> i32 = "bpd_frontmost";
+    fn read_clipboard() -> u64 = "bpd_read_clipboard";
+    fn copy_bytes(mut buffer: [u8]) -> bool = "bpd_copy_bytes";
+    fn allowed() -> bool = "CGPreflightPostEventAccess";
+    fn request_access() -> bool = "CGRequestPostEventAccess";
+    fn press(pid: i32, text: [u16], line_break: bool) -> bool = "bpd_press";
+    fn alert(title: [u8], message: [u8]) = "bpd_alert";
+}
+
+priv fn clipboard() -> str needs { Mac } {
+    let count = Mac.read_clipboard()
+    if count == 0 { return "" }
+    let buffer = Vec.filled<u8>(count, 0)
+    if !Mac.copy_bytes(mut buffer) { return "" }
+    buffer.into_str() ?? ""
+}
+
+priv fn run() -> u8 needs { Mac, std.sys.Clock } {
+    let target = Mac.frontmost()
+    match prepare(clipboard()) {
+        .Empty => {
+            Mac.alert("Kein Text in der Zwischenablage", "Kopiere zuerst den Text, den du tippen lassen möchtest.")
+            return 1
+        }
+        .TooLong => {
+            Mac.alert("Text zu lang", "Die Zwischenablage enthält mehr als $LIMIT Zeichen. Es wurde nichts getippt.")
+            return 1
+        }
+        .Ready(keys) => {
+            if !Mac.allowed() {
+                let _ = Mac.request_access()
+                return 1
+            }
+            for i in 0..keys.len() {
+                if i > 0 { std.time.sleep(std.time.millis(INTERVAL_MS)) }
+                if target <= 0 || Mac.frontmost() != target { return 1 }
+                let key = keys[i]
+                let units = std.utf16.utf8_to_utf16(key)
+                if !Mac.press(target, units, key == "\n") {
+                    Mac.alert("Eingabe unterbrochen", "macOS konnte die nächste Taste nicht erzeugen. Bitte prüfe den Text.")
+                    return 1
+                }
+            }
+            0
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { Mac, std.sys.Host } { run() }
+}

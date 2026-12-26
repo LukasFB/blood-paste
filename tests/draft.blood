@@ -1,0 +1,24 @@
+namespace bloodypaste
+
+test "empty clipboard produces no keystrokes, spaces are significant" {
+    assert prepare("") is .Empty
+    let .Ready(keys) = prepare(" a ") else { assert false; return }
+    assert keys == [" ", "a", " "]
+}
+
+test "accept exactly 1000 graphemes and reject a longer draft in full" {
+    let prefix = std.text.repeat("ä", 999)
+    let .Ready(keys) = prepare("${prefix}👩🏽‍💻") else { assert false; return }
+    assert keys.len() == 1000 && keys[999] == "👩🏽‍💻"
+    assert prepare("${prefix}👩🏽‍💻!") is .TooLong
+}
+
+test "keep combining marks, flags and punctuation intact with no extra Return" {
+    let .Ready(keys) = prepare("ä🇩🇪ß…") else { assert false; return }
+    assert keys == ["ä", "🇩🇪", "ß", "…"]
+}
+
+test "each pasted line break becomes exactly one keystroke" {
+    let .Ready(keys) = prepare("A\r\n\nB\rC\n") else { assert false; return }
+    assert keys == ["A", "\n", "\n", "B", "\n", "C", "\n"]
+}
