@@ -3,7 +3,7 @@
 
 static NSData *snapshot;
 
-int32_t bpd_frontmost(void) {
+int32_t bp_frontmost(void) {
     @autoreleasepool {
         // NSWorkspace updates its frontmost application on the main run loop.
         CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0, false);
@@ -17,13 +17,13 @@ static size_t readText(NSPasteboard *board) {
     return snapshot.length;
 }
 
-size_t bpd_read_clipboard(void) {
+size_t bp_read_clipboard(void) {
     @autoreleasepool {
         return readText(NSPasteboard.generalPasteboard);
     }
 }
 
-bool bpd_copy_bytes(uint8_t *out, size_t count) {
+bool bp_copy_bytes(uint8_t *out, size_t count) {
     if (!snapshot || snapshot.length != count) return false;
     [snapshot getBytes:out length:count];
     snapshot = nil;
@@ -75,7 +75,7 @@ static CGEventRef keyEvent(const UniChar *text, size_t length, bool lineBreak, b
     return event;
 }
 
-bool bpd_press(pid_t pid, const UniChar *text, size_t length, bool lineBreak) {
+bool bp_press(pid_t pid, const UniChar *text, size_t length, bool lineBreak) {
     CGEventRef down = keyEvent(text, length, lineBreak, true);
     CGEventRef up = keyEvent(text, length, lineBreak, false);
     bool ok = down && up;
@@ -88,7 +88,7 @@ bool bpd_press(pid_t pid, const UniChar *text, size_t length, bool lineBreak) {
     return ok;
 }
 
-void bpd_alert(const char *title, size_t tn, const char *message, size_t mn) {
+void bp_alert(const char *title, size_t tn, const char *message, size_t mn) {
     @autoreleasepool {
         [NSApplication sharedApplication];
         [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];

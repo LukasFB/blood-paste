@@ -1,4 +1,4 @@
-namespace bloodypaste
+namespace bloodpaste
 
 test "empty clipboard produces no keystrokes, spaces are significant" {
     assert prepare("") is .Empty

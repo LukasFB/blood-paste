@@ -7,14 +7,14 @@ int main(void) {
     @autoreleasepool {
         [NSApplication sharedApplication];
         NSPasteboard *board = [NSPasteboard pasteboardWithUniqueName];
-        NSString *draft = @"Grüße aus Köln! 👩🏽‍💻\nZweite Zeile: ä 🇩🇪 — #Test";
+        NSString *draft = @"Hello from Cologne! 👩🏽‍💻\nSecond line: ä 🇩🇪 — #Test";
         assert(readText(board) == 0);
         assert([board setString:draft forType:NSPasteboardTypeString]);
         size_t count = readText(board);
         [board clearContents];
         [board releaseGlobally];
         NSMutableData *data = [NSMutableData dataWithLength:count];
-        assert(bpd_copy_bytes(data.mutableBytes, count));
+        assert(bp_copy_bytes(data.mutableBytes, count));
         assert([data isEqualToData:[draft dataUsingEncoding:NSUTF8StringEncoding]]);
 
         NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 640, 200)

@@ -1,4 +1,4 @@
-namespace bloodypaste
+namespace bloodpaste
 
 priv const LIMIT: u64 = 1000
 priv const INTERVAL_MS: i64 = 18
@@ -29,13 +29,13 @@ priv fn prepare(text: str) -> Draft {
 }
 
 priv extern service Mac {
-    fn frontmost() -> i32 = "bpd_frontmost";
-    fn read_clipboard() -> u64 = "bpd_read_clipboard";
-    fn copy_bytes(mut buffer: [u8]) -> bool = "bpd_copy_bytes";
+    fn frontmost() -> i32 = "bp_frontmost";
+    fn read_clipboard() -> u64 = "bp_read_clipboard";
+    fn copy_bytes(mut buffer: [u8]) -> bool = "bp_copy_bytes";
     fn allowed() -> bool = "CGPreflightPostEventAccess";
     fn request_access() -> bool = "CGRequestPostEventAccess";
-    fn press(pid: i32, text: [u16], line_break: bool) -> bool = "bpd_press";
-    fn alert(title: [u8], message: [u8]) = "bpd_alert";
+    fn press(pid: i32, text: [u16], line_break: bool) -> bool = "bp_press";
+    fn alert(title: [u8], message: [u8]) = "bp_alert";
 }
 
 priv fn clipboard() -> str needs { Mac } {
@@ -50,11 +50,11 @@ priv fn run() -> u8 needs { Mac, std.sys.Clock } {
     let target = Mac.frontmost()
     match prepare(clipboard()) {
         .Empty => {
-            Mac.alert("Kein Text in der Zwischenablage", "Kopiere zuerst den Text, den du tippen lassen möchtest.")
+            Mac.alert("No text on the clipboard", "Copy the text you want to type, then open Blood Paste again.")
             return 1
         }
         .TooLong => {
-            Mac.alert("Text zu lang", "Die Zwischenablage enthält mehr als $LIMIT Zeichen. Es wurde nichts getippt.")
+            Mac.alert("Text too long", "The clipboard contains more than $LIMIT characters. Nothing was typed.")
             return 1
         }
         .Ready(keys) => {
@@ -68,7 +68,7 @@ priv fn run() -> u8 needs { Mac, std.sys.Clock } {
                 let key = keys[i]
                 let units = std.utf16.utf8_to_utf16(key)
                 if !Mac.press(target, units, key == "\n") {
-                    Mac.alert("Eingabe unterbrochen", "macOS konnte die nächste Taste nicht erzeugen. Bitte prüfe den Text.")
+                    Mac.alert("Typing stopped", "macOS couldn’t create the next keystroke. Check the text before continuing.")
                     return 1
                 }
             }

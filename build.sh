@@ -6,12 +6,12 @@ export PATH="$HOME/.blood/bin:$PATH"
 mkdir -p .build dist
 stage=$(mktemp -d "$PWD/.build/package.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
-name="Bloody Paste Detection.app"
+name="Blood Paste.app"
 app="$stage/$name"
 icons="$stage/AppIcon.iconset"
 mkdir -p "$icons" "$app/Contents/MacOS" "$app/Contents/Resources"
 
-blood build --release bloodypaste.main -o "$app/Contents/MacOS/bloody-paste"
+blood build --release bloodpaste.main -o "$app/Contents/MacOS/blood-paste"
 cp resources/Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 sips -s format png resources/AppIcon.svg --out "$stage/icon.png" >/dev/null

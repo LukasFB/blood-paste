@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Paste — You copy. It types.</title>
+  <meta name="description" content="Type up to 1,000 characters from your clipboard into the active text field on your Mac. Launch Blood Paste with a Stream Deck key.">
+  <meta name="theme-color" content="#080809">
+  <link rel="canonical" href="https://lukasfb.github.io/blood-paste/">
+  <meta property="og:url" content="https://lukasfb.github.io/blood-paste/">
+  <meta property="og:title" content="Blood Paste — You copy. It types.">
+  <meta property="og:description" content="A small Mac utility that types your clipboard one character at a time. Works with Stream Deck.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lukasfb.github.io/blood-paste/assets/social.jpg">
+  <meta property="og:image:alt" content="Blood Paste. You copy. It types. A red key with a white drop on a dark keyboard.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/blood-paste.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 20 20"><path d="M4.6 15.4 15 5M5.2 5H15v9.8" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 20 24"><path d="M10 1c-.2 3.2-8 9.2-8 14.1a8 8 0 1 0 16 0C18 10.1 10.2 4.2 10 1Z" fill="#ff414e"/><path d="M5 15.4a5 5 0 0 0 2.7 4.2" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path d="M5 3.65a1.05 1.05 0 0 1 1.62-.9l10.12 6.34a1.08 1.08 0 0 1 0 1.82L6.62 17.25A1.05 1.05 0 0 1 5 16.35Z" fill="currentColor"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.08.8c.13 1.4-.49 2.79-1.31 3.79-.87 1-2.27 1.8-3.62 1.7-.16-1.31.49-2.7 1.27-3.58.87-1.02 2.39-1.81 3.66-1.91ZM21.26 17.35c-.05.15-.69 2.24-2.17 4.25-.89 1.2-1.82 2.04-3.12 1.99-1.22-.03-1.64-.76-3.38-.76-1.76 0-2.24.74-3.4.8-1.25.04-2.24-.97-3.14-2.15-1.78-2.4-3.14-6.57-2.35-9.83.53-2.31 2.45-4.62 5.41-4.66 1.37-.05 2.64.89 3.47.89.8 0 2.49-1.12 4.17-.96 1.65.08 3.13.73 4.08 2.13-4 2.31-3.33 7.16.43 8.3Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1.7" y="4.8" width="20.6" height="14.4" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path stroke="currentColor" stroke-width="2.5" stroke-dasharray="2.5 2" d="M4.1 9.7H20M4.1 14.3H20"/></symbol>
+    <symbol id="verified" viewBox="0 0 24 24"><path d="M12 2.2c2.8 1.9 5.3 2.8 8.1 3.3v6.2c0 4.7-3.4 8.1-8.1 10.1-4.7-2-8.1-5.4-8.1-10.1V5.5C6.7 5 9.2 4.1 12 2.2ZM8.5 11.8l2.4 2.4 4.9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/blood-paste.svg" alt="" width="44" height="44">Blood Paste</a>
+      <nav aria-label="Main">
+        <a href="#setup">Setup</a>
+        <a href="https://github.com/LukasFB/blood-paste">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="language" href="https://blood-lang.org/"><svg aria-hidden="true"><use href="#drop"/></svg>Written in Blood <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="art"><img src="assets/keyboard.webp" width="2048" height="1761" alt="" fetchpriority="high"></div>
+      <div class="wrap intro">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#keys"/></svg>Clipboard utility for Mac</p>
+        <h1 id="headline">You copy.<br><em>It types.</em></h1>
+        <p class="summary">Blood Paste types your clipboard into the active text field, one character at a time. Start it with a single Stream Deck key.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/LukasFB/blood-paste/releases/download/v1.0.0/Blood-Paste-1.0.0-arm64.zip"><svg aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+          <a class="watch" href="assets/blood-paste.mp4" aria-haspopup="dialog"><span><svg aria-hidden="true"><use href="#play"/></svg></span>Watch demo <small>0:07</small></a>
+        </div>
+        <p class="meta">Apple silicon <span>·</span> macOS 15+ <span>·</span> <a href="https://github.com/LukasFB/blood-paste/releases/tag/v1.0.0">v1.0.0</a></p>
+      </div>
+    </section>
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <h2 id="setup-title">Set up <em>Blood Paste.</em></h2>
+        <ol>
+          <li><h3>Install the app</h3><p>Unzip the download and drag Blood Paste into Applications. The app is signed by feine bande GmbH and notarized by Apple.</p></li>
+          <li><h3>Allow typing</h3><p>In System Settings, go to <strong>Privacy &amp; Security → Accessibility</strong>. Click +, add Blood Paste and turn it on.</p></li>
+          <li><h3>Assign a key</h3><p>In Stream Deck, drag <strong>System → Open</strong> onto a key and select Blood Paste. Copy a draft, click in a text field and press the key.</p></li>
+        </ol>
+        <p class="limit"><svg aria-hidden="true"><use href="#verified"/></svg><span>Blood Paste runs locally and keeps no clipboard history. Over 1,000 characters? It shows a warning and types nothing.</span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <span>Blood Paste <span class="by">by <a href="https://github.com/LukasFB">LukasFB</a></span></span>
+    <a href="https://github.com/LukasFB/blood-paste/releases/download/v1.0.0/Blood-Paste-1.0.0-arm64.zip.sha256">SHA-256</a>
+    <a href="https://lukasfb.github.io/bloodstream/">Bloodstream <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+  <dialog aria-label="Blood Paste demo">
+    <form method="dialog"><button aria-label="Close demo" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <video src="assets/blood-paste.mp4" controls playsinline muted preload="none" width="1280" height="720" aria-describedby="description"></video>
+    <p id="description">In this local WebKit test, a two-line draft produces 110 key presses and zero paste events.</p>
+  </dialog>
+</body>
+</html>
