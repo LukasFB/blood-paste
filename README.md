@@ -36,3 +36,7 @@ make app
 [Blood](src/main.blood) validates the draft, sequences key presses and checks the target before each one. The [macOS bridge](native/mac.m) reads the pasteboard and creates Quartz keyboard events. The tests use a private pasteboard and an offscreen text view. They don't type into other apps.
 
 The local build in `dist/Blood Paste.app` is ad hoc signed. After replacing a build you may need to remove and re-add the app in Accessibility settings.
+
+## License
+
+Blood Paste is licensed under the [MIT License](LICENSE). The [fonts bundled with the website](docs/assets/fonts/) retain their SIL Open Font Licenses.
